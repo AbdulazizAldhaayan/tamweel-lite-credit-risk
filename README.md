@@ -292,7 +292,7 @@ Submission + Provenance
 # 📁 Repository Structure
 
 ```text
-SDA-DSC-211-S06/
+tamweel-lite-credit-risk/
 │
 ├── notebooks/            # course notebooks, run in order
 │   ├── 00_readiness_check.ipynb
