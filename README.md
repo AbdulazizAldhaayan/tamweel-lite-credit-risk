@@ -292,53 +292,40 @@ Submission + Provenance
 # 📁 Repository Structure
 
 ```text
-Tamweel-Lite/
+SDA-DSC-211-S06/
 │
-├── artifacts/
-│   ├── final_model/
-│   ├── day5_ensemble_gate.json
-│   ├── day5_oof_predictions.csv
-│   ├── day5_oof_provenance.json
-│   ├── day5_final_provenance.json
-│   ├── final_metrics.json
-│   ├── final_policy.json
-│   └── environment.json
+├── notebooks/            # course notebooks, run in order
+│   ├── 00_readiness_check.ipynb
+│   ├── 01_baseline_boosting.ipynb
+│   ├── 02_validation_tuning.ipynb
+│   ├── 03_cost_sensitive_decision.ipynb
+│   ├── 04_explain_calibrate.ipynb
+│   ├── 05_final_model.ipynb
+│   └── 99_final_submission_check.ipynb
 │
-├── data/
+├── scripts/              # Day 2–5 pipeline scripts, inference and final-model replay
+│
+├── data/                 # synthetic train / challenge / dirty data, data contract,
+│                         # data manifest and feature dictionary
+│
+├── artifacts/            # Day 5 results, final metrics and policy, provenance, environment
+│   └── final_model/      # frozen final Logistic Regression model
+│
+├── evidence/             # Day 1–4 run outputs and figures
+│   └── examples/         # small educational examples (Optuna, OOF, SHAP)
+│
+├── reports/
+│   ├── MODEL_CARD.md
+│   ├── ENSEMBLE_DECISION.md
+│   └── INTERPRETABILITY_REPORT.md
 │
 ├── presentation/
 │   └── final_presentation.pdf
 │
-├── reports/
-│   ├── DECISION_CARD.md
-│   ├── ENSEMBLE_DECISION.md
-│   ├── INTERPRETABILITY_REPORT.md
-│   └── MODEL_CARD.md
-│
 ├── submission/
-│   ├── submission.csv
-│   └── submission_manifest.json
+│   └── submission.csv
 │
-├── 00_readiness_check.ipynb
-├── 01_baseline_boosting.ipynb
-├── 02_validation_tuning.ipynb
-├── 03_cost_sensitive_decision.ipynb
-├── 04_explain_calibrate.ipynb
-├── 05_final_model.ipynb
-├── 99_final_submission_check.ipynb
-├── Tamweel_Lite v2.ipynb
-│
-├── data_contract.json
-├── data_manifest.json
-├── feature_dictionary.csv
-├── tamweel_challenge.csv
-├── tamweel_dirty.csv
-├── tamweel_oof_matrix.csv
-├── tamweel_train.csv
-│
-├── day4_shap_example.json
-├── day4_shap_example.npz
-├── day5_oof_example.json
+├── requirements.txt
 ├── LICENSE
 └── README.md
 ```
@@ -361,14 +348,16 @@ No paid compute, external API, GPU, or Google Drive dependency is required.
 
 ## Running the Project
 
-The main learner notebook is `Tamweel_Lite v2.ipynb`, which brings together the five stages of the course:
+Install the pinned package versions with `pip install -r requirements.txt` (or open the notebooks in Google Colab), then run the notebooks in `notebooks/` in order:
 
 ```text
-Day 1 — Baseline Boosting
-Day 2 — Validation & Tuning
-Day 3 — Imbalance, OOF Probabilities & Cost-Sensitive Decisions
-Day 4 — Explainability, Calibration & Stability
-Day 5 — Ensemble, Final Model & Challenge Inference
+00 — Readiness check
+01 — Day 1: Baseline Boosting
+02 — Day 2: Validation & Tuning
+03 — Day 3: Imbalance, OOF Probabilities & Cost-Sensitive Decisions
+04 — Day 4: Explainability, Calibration & Stability
+05 — Day 5: Ensemble, Final Model & Challenge Inference
+99 — Final submission check
 ```
 
 ---
@@ -381,11 +370,10 @@ The project uses **synthetic course data**. The repository contains the data con
 
 # 📑 Reports & Supporting Evidence
 
-* **Decision Card:** final model decision, threshold, capacity restriction, cost policy, and intended use.
-* **Interpretability Report:** SHAP analysis, explanation scope, limitations, and stability evidence.
-* **Ensemble Decision:** the ensemble comparison and the reasoning behind keeping a single Logistic Regression model.
-* **Model Card:** intended use, limitations, validation approach, and associated risks.
-* **Final Presentation:** problem and value, methodology, evidence, interpretation and calibration, and final decision with limitations.
+* **[Interpretability Report](reports/INTERPRETABILITY_REPORT.md):** SHAP analysis, explanation scope, limitations, and stability evidence.
+* **[Ensemble Decision](reports/ENSEMBLE_DECISION.md):** the ensemble comparison and the reasoning behind keeping a single Logistic Regression model.
+* **[Model Card](reports/MODEL_CARD.md):** intended use, limitations, validation approach, and associated risks.
+* **[Final Presentation](presentation/final_presentation.pdf):** problem and value, methodology, evidence, interpretation and calibration, and final decision with limitations.
 
 ---
 
